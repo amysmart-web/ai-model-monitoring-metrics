@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Model Monitoring Metrics: Choose a Response</title>
+<meta name="description" content="Choose a response to AI model monitoring metrics by splitting an aggregate score into segments, with a worked count, a threshold table and an action rule.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-model-monitoring-metrics/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+</style>
+
+</head>
+<body>
+<main><article>
+<h1>AI Model Monitoring Metrics: Choose a Response</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>AI model monitoring metrics can all be green while the cases that matter go wrong. You will take one fictional week of results, split the aggregate, attach a threshold and an owner to each segment, and write the response rule.</p>
+<p>For background on turning a healthy aggregate into segment counts with a named response, Paloren sets out <a href="https://paloren.ai">how it delivers AI projects</a> online.</p>
+<h2>One week, one headline</h2>
+<p>The numbers are invented. A claims-triage model sorted 20 sampled cases this week, and a reviewer marked each as correct or not.</p>
+<pre><code>Aggregate: 18 of 20 correct = 90 percent
+Weekly target: 85 percent
+Status on the dashboard: green</code></pre>
+<p>On the dashboard that is a pass. Now the reviewer's notes: both wrong cases were marked high priority. The model did not misjudge ordinary cases. It missed urgent ones.</p>
+<h2>Split the count</h2>
+<p>Recompute the same 20 cases in two groups.</p>
+<table>
+<thead>
+<tr><th>Segment</th><th>Cases</th><th>Correct</th><th>Wrong</th><th>Accuracy</th></tr>
+</thead>
+<tbody>
+<tr><td>Ordinary</td><td>16</td><td>16</td><td>0</td><td>100 percent</td></tr>
+<tr><td>High priority</td><td>4</td><td>2</td><td>2</td><td>50 percent</td></tr>
+<tr><td>All</td><td>20</td><td>18</td><td>2</td><td>90 percent</td></tr>
+</tbody>
+</table>
+<p>The arithmetic checks: 16 plus 4 is 20, and 16 plus 2 is 18. The aggregate is dominated by the large, easy group. Half of the high-priority sample was wrong, and with only four cases the figure is rough, but it is enough to prompt action.</p>
+<h2>Attach a threshold and an owner</h2>
+<p>A metric without a decision attached is only a number. For each segment, write what number triggers what response, and who owns it.</p>
+<table>
+<thead>
+<tr><th>Segment</th><th>Trigger</th><th>Response</th><th>Owner</th></tr>
+</thead>
+<tbody>
+<tr><td>Ordinary</td><td>Accuracy below 85 percent</td><td>Review the next sample at double size</td><td>Service quality lead</td></tr>
+<tr><td>High priority</td><td>Any wrong case in a week</td><td>Same-day review of that case and its neighbours</td><td>Triage manager</td></tr>
+<tr><td>High priority</td><td>Two wrong cases in a week</td><td>Route all high-priority cases to a person for one week</td><td>Triage manager and model owner</td></tr>
+<tr><td>All</td><td>Change of 5 points or more week on week</td><td>Check whether the sample mix changed</td><td>Service quality lead</td></tr>
+</tbody>
+</table>
+<p>Under this table, the example week triggers the third row. The decision is not "the model is broken" but "people read every urgent case until the cause is found". That is a response a team can carry out on Monday.</p>
+<h2>Write the rule so it can be argued with</h2>
+<p>State it in one sentence that includes the evidence, the action and the end condition.</p>
+<pre><code>When two or more high-priority cases are wrong in one week,
+the triage manager routes high-priority cases to a human
+reviewer until a full week passes with at most one wrong case.</code></pre>
+<p>An end condition matters. Without one the temporary measure becomes permanent without anyone deciding it should.</p>
+<h2>Reading the numbers well</h2>
+<ul>
+<li>Always show the segment count beside the percentage. Two out of four and 50 out of 100 are not the same evidence, though they match as percentages.</li>
+<li>Keep segments that reflect consequences, such as urgency, rather than segments that are convenient to compute.</li>
+<li>Record the sample size on every line, so a reader can judge how much weight a figure can bear.</li>
+</ul>
+<h2>Pass conditions</h2>
+<ul>
+<li>The response rule names a segment, a trigger, an owner and an action in full sentences.</li>
+<li>At least one segment in the table is chosen because errors there cost more, and the table says why.</li>
+<li>A colleague, shown the example week, selects the same row as you and the same response.</li>
+</ul>
+<h2>A second week to try</h2>
+<p>Next, give a reviewer an invented week of 30 cases with 27 correct, where the three misses are all from one new document type. Ask which segment explains it and what the response should be. The trap is to defend the 90 percent. The better answer adds a segment for the new document type and sets its own trigger.</p>
+</article></main>
+</body>
+</html>
