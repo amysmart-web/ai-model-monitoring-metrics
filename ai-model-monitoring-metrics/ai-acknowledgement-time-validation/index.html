@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Acknowledgement Time Validation: Time Acceptance</title>
+<meta name="description" content="Use a fictional case and a acknowledgement timing sheet to review acknowledgement time. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-acknowledgement-time-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Acknowledgement Time Validation: Time Acceptance</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Validate the time between a service alert and its acknowledgement using timestamps from the same clock and role.</p>
+<p>For background on acknowledgement time, Paloren outlines <a href="https://paloren.ai">AI implementation work</a>.</p>
+</header>
+<h2>Prepare the acknowledgement timing sheet</h2>
+<p>Have the incident response analyst set a pass rule for a test service alert during staffed hours. Enter an alert whose duty operator accepts it promptly in the acknowledgement timing sheet first. Add an alert viewed at 09:01 and accepted at 09:09 on replay. Keep the inputs for a test service alert during staffed hours fixed. Have the incident response analyst record the changed condition.</p>
+<p>Use a single alert identifier throughout and preserve how events are recorded if the duty operator changes mid-exercise.</p>
+<p>Record alert issued, viewed and accepted as distinct events. Have the duty role record who has taken responsibility before the measure stops. If the notification was forwarded, retain its original alert identifier so a later report does not accidentally use the forwarding time as the start of the response.</p>
+<h2>Compare the two cases</h2>
+<p>For a test service alert during staffed hours, compare both fictional outcomes in the acknowledgement timing sheet. Check what changed for an alert viewed at 09:01 and accepted at 09:09.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>An alert whose duty operator accepts it promptly</td><td>The report calculates elapsed time from the issued alert to the recorded acknowledgement.</td><td>The service issues the alert at 09:00 and the duty operator acknowledges it at 09:04. Elapsed time is four minutes.</td></tr>
+<tr><td>An alert viewed at 09:01 and accepted at 09:09</td><td>The timing check reports nine minutes for acceptance and retains the earlier view time separately.</td><td>The dashboard marks the alert acknowledged after one minute because opening the notification creates a view receipt.</td></tr>
+</tbody>
+</table>
+<p>The exception exposes an optimistic measure built from visibility rather than acceptance. Align the metric to the service obligation it is supposed to observe.</p>
+<section class="panel takeaways">
+<h2>What the incident response analyst should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how an alert whose duty operator accepts it promptly reached the incident response analyst. In the acknowledgement timing sheet, attach the initial record for a test service alert during staffed hours.</li>
+<li><strong>Identify the trigger.</strong> For an alert viewed at 09:01 and accepted at 09:09, mark what changed in the acknowledgement timing sheet. Have the incident response analyst verify the trigger against a test service alert during staffed hours.</li>
+<li><strong>Set the follow-up.</strong> Ask the incident response analyst who will supply the action that identifies an accountable operator. Set the next review in the acknowledgement timing sheet and record the disposition of an alert viewed at 09:01 and accepted at 09:09 beside the evidence.</li>
+</ul>
+<p>Reopen an alert viewed at 09:01 and accepted at 09:09 from the acknowledgement timing sheet. Before a test service alert during staffed hours changes, have the incident response analyst retrieve the result for an alert whose duty operator accepts it promptly. For the open case, use the action that identifies an accountable operator to decide whether an alert viewed at 09:01 and accepted at 09:09 needs another replay. Keep the earlier acknowledgement timing sheet entry beside its replay. Give the incident response analyst both decisions for a test service alert during staffed hours.</p>
+<p>The incident response analyst needs the action that identifies an accountable operator. Separate seen, acknowledged and responded fields in the test report, keeping the raw timestamps when recalculating the metric.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Stage an alert after a shift handover. Check whether the time includes the wait for the incoming responder and who had responsibility in that interval.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>

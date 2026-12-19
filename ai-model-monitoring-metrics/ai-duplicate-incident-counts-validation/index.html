@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Duplicate Incident Counts Validation: Group the Signals</title>
+<meta name="description" content="Use a fictional case and a incident deduplication sheet to review duplicate incident counts. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-duplicate-incident-counts-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Duplicate Incident Counts Validation: Group the Signals</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Validate incident counts when several alerts describe a shared interruption and the underlying work remains one incident.</p>
+<p>For background on duplicate incident counts, Paloren outlines <a href="https://paloren.ai">AI implementation work</a>.</p>
+</header>
+<h2>Prepare the incident deduplication sheet</h2>
+<p>Have the service reporting owner set a pass rule for a dashboard summarising staged operational incidents. Enter a day with three alert events linked to three independent incidents in the incident deduplication sheet first. Add a day when two monitors report the same interruption on replay. Keep the inputs for a dashboard summarising staged operational incidents fixed. Have the service reporting owner record the changed condition.</p>
+<p>Define what lets someone group two alerts beyond similar wording. Include a parent reference or a confirmed common event to avoid merging unrelated problems.</p>
+<p>Keep alert counts at the signal level and confirmed incident counts at the case level. Before grouping two events, check who associated them with a parent incident and why. Preserve the classification so a later analyst can split the events if evidence identifies two distinct interruptions.</p>
+<h2>Compare the two cases</h2>
+<p>For a dashboard summarising staged operational incidents, compare both fictional outcomes in the incident deduplication sheet. Check what changed for a day when two monitors report the same interruption.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A day with three alert events linked to three independent incidents</td><td>The report counts three incidents and retains a link to each event.</td><td>Three active case IDs appear, each with a separate cause and owner.</td></tr>
+<tr><td>A day when two monitors report the same interruption</td><td>The report counts the confirmed parent incident once and keeps both alert records for investigation.</td><td>The report lists two incidents because the monitors issued separate event identifiers despite both pointing to the same parent issue.</td></tr>
+</tbody>
+</table>
+<p>Separate signals help explain detection. Counting those signals as incidents would distort workload and comparisons across days.</p>
+<section class="panel takeaways">
+<h2>What the service reporting owner should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a day with three alert events linked to three independent incidents reached the service reporting owner. In the incident deduplication sheet, attach the initial record for a dashboard summarising staged operational incidents.</li>
+<li><strong>Identify the trigger.</strong> For a day when two monitors report the same interruption, mark what changed in the incident deduplication sheet. Have the service reporting owner verify the trigger against a dashboard summarising staged operational incidents.</li>
+<li><strong>Set the follow-up.</strong> Ask the service reporting owner who will supply a confirmed incident mapping for the two alert IDs. Set the next review in the incident deduplication sheet and record the disposition of a day when two monitors report the same interruption beside the evidence.</li>
+</ul>
+<p>Reopen a day when two monitors report the same interruption from the incident deduplication sheet. Before a dashboard summarising staged operational incidents changes, have the service reporting owner retrieve the result for a day with three alert events linked to three independent incidents. For the open case, use a confirmed incident mapping for the two alert IDs to decide whether a day when two monitors report the same interruption needs another replay. Keep the earlier incident deduplication sheet entry beside its replay. Give the service reporting owner both decisions for a dashboard summarising staged operational incidents.</p>
+<p>The service reporting owner needs a confirmed incident mapping for the two alert IDs. Keep the time and origin of each alert for response analysis while grouping the count by confirmed incident.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Run a pair of similar alerts from different upstream services as a control. Verify that superficially similar descriptions remain distinct when their causes and impact differ.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>

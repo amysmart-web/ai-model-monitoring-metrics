@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Label Turnaround Handoff: Transfer</title>
+<meta name="description" content="Use the label timing handoff worksheet for label turnaround handoff. Compare three fictional records and check the evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-label-turnaround-handoff/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Label Turnaround Handoff: Transfer</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An AI label turnaround handoff transfers how quickly a review team assigns confirmed labels to sample cases. Rehearse with fictional timestamped disputes and completed labels so the receiver can reproduce the timing definition and inherit an open exception.</p>
+<p>Paloren explains <a href="https://paloren.ai">its integration and rollout work</a> on its website for teams exploring label turnaround.</p>
+</header>
+<h2>Set the rule for label turnaround</h2>
+<p>Transfer start, provisional result, confirmed label and any pause state for each sample. Record how missing and disputed rows appear in reports. Ask the receiving coordinator to explain whether the chosen measure reflects total waiting or active review time.</p>
+<p>To start the transfer, have the incoming evaluation coordinator load the case labelled Completed record LT4. Ask where the open cases for label turnaround live. Can they find Provisional result LT5 in the label turnaround view? Note any navigation gap for Completed record LT4. Confirm that the incoming evaluation coordinator used their own role for label turnaround.</p>
+<h2>Label timing handoff worksheet</h2>
+<p>The label timing handoff worksheet uses fictional records. Stage Completed record LT4, Provisional result LT5 and Ambiguous pause LT6 in separate trials. The incoming evaluation coordinator should record observations from label turnaround. To replay Provisional result LT5, retain its starting revision.</p>
+<table>
+<thead>
+<tr><th>Handoff case</th><th>Record the receiver sees</th><th>Decision or evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>Completed record LT4</td><td>A sample is accepted at 10:00 and receives its confirmed label at 10:35. The definition counts minutes from ready for review to final label acceptance.</td><td>The receiver verifies thirty-five minutes and points to both events. The calculation uses the accepted times from the same labelled request.</td></tr>
+<tr><td>Provisional result LT5</td><td>A reviewer submits an initial label at 11:10 and a second reviewer accepts the corrected label at 11:40. The report uses 11:10 as completion.</td><td>The analyst corrects the finish event under the stated definition. The timeline retains the provisional label and the later acceptance as distinct states.</td></tr>
+<tr><td>Ambiguous pause LT6</td><td>A label review waits for a new example after the reviewer finds an incomplete source record. The clock rule does not specify whether missing-evidence pauses are included.</td><td>The receiver opens a metric definition review and keeps that item flagged in the dashboard. They preserve both gross duration and time spent waiting for evidence.</td></tr>
+</tbody>
+</table>
+<p>During Provisional result LT5, have the incoming evaluation coordinator demonstrate the part of label turnaround they have to decide for Provisional result LT5. Use Provisional result LT5&#x27;s ordinary evidence. State your prediction for Provisional result LT5, then look for the actual label turnaround event linked to Provisional result LT5. Finish with a readback for Completed record LT4.</p>
+<section class="panel takeaways">
+<h2>Prove control of label turnaround</h2>
+<p>Inject a sample that returns for relabelling after approval. Decide whether the original lag remains visible and whether the second review begins a separate timing record. Show the difference in the worked report before changing any shared definition.</p>
+<p>Give the incoming evaluation coordinator the open item from Ambiguous pause LT6. Require a specific label turnaround event that moves Ambiguous pause LT6. Link that event to Ambiguous pause LT6. If it needs another role, the incoming evaluation coordinator follows it in the label turnaround queue.</p>
+</section>
+<section class="panel action">
+<h2>Record the next decision on label turnaround</h2>
+<p>Have the receiver reproduce LT4 and schedule resolution of LT6 with the metric owner. Specify which dataset revision will reflect the clarified rule and which earlier reports remain tied to the previous definition.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren provides <a href="https://paloren.ai">AI integration services</a>.</p>
+</article></main>
+</body>
+</html>

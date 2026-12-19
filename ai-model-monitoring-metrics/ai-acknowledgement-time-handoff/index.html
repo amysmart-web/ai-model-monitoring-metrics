@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Acknowledgement Time Handoff: Transfer</title>
+<meta name="description" content="Use the acknowledgement metric transfer sheet for acknowledgement time handoff. Compare three fictional records and check the evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-acknowledgement-time-handoff/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Acknowledgement Time Handoff: Transfer</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An AI acknowledgement time handoff transfers the definitions used to measure how quickly someone accepts responsibility for a request or alert. Rehearse with fictional events from a service queue and have the receiver recreate an ordinary timing result and own one unresolved clock issue.</p>
+<p>Paloren outlines <a href="https://paloren.ai">its integration and rollout work</a>, which provides background for acknowledgement time.</p>
+</header>
+<h2>Set the rule for acknowledgement time</h2>
+<p>Transfer start condition, acknowledged state, join key and clock source. State how unacknowledged items appear in the report. The receiving analyst should be able to trace a result without inferring responsibility from a read receipt or dashboard badge.</p>
+<p>To start the transfer, have the incoming monitoring lead load the case labelled Matched events AT1. Ask where the open cases for acknowledgement time live. Can they find Informal notice AT2 in the acknowledgement time view? Note any navigation gap for Matched events AT1. Confirm that the incoming monitoring lead used their own role for acknowledgement time.</p>
+<h2>Acknowledgement metric transfer sheet</h2>
+<p>The acknowledgement metric transfer sheet uses fictional records. Stage Matched events AT1, Informal notice AT2 and Clock mismatch AT3 in separate trials. The incoming monitoring lead should record observations from acknowledgement time. To replay Informal notice AT2, retain its starting revision.</p>
+<table>
+<thead>
+<tr><th>Handoff case</th><th>Record the receiver sees</th><th>Decision or evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>Matched events AT1</td><td>A staged alert is generated at 09:00 and is acknowledged at 09:04. The two events refer to the same alert ID and use the same local time convention.</td><td>The receiver verifies a four-minute acknowledgement and records which detail identifies formal acceptance by the duty role.</td></tr>
+<tr><td>Informal notice AT2</td><td>A chat alert is read at 09:06 but the staff member formally accepts the queue item at 09:11. The source export lists read time and acknowledgement separately.</td><td>The analyst keeps the formal acknowledgement for this measure and saves the notice time as its own event. Their note documents the selected clock for the start.</td></tr>
+<tr><td>Clock mismatch AT3</td><td>The alert provider logs times in UTC and the queue view uses a local display format. One event has no recorded offset in the test extract.</td><td>The incoming monitor holds that duration as unresolved and asks for the original timestamp. They record the affected cohort so incomplete durations remain visible.</td></tr>
+</tbody>
+</table>
+<p>During Informal notice AT2, have the incoming monitoring lead demonstrate the part of acknowledgement time they have to decide for Informal notice AT2. Use Informal notice AT2&#x27;s ordinary evidence. State your prediction for Informal notice AT2, then look for the actual acknowledgement time event linked to Informal notice AT2. Finish with a readback for Matched events AT1.</p>
+<section class="panel takeaways">
+<h2>Prove control of acknowledgement time</h2>
+<p>Rehearse an acknowledgement immediately after a shift boundary. Ask which shift inherits unacknowledged work and how a later system receipt updates historical reporting. Capture the original event and the accepted owner separately.</p>
+<p>Give the incoming monitoring lead the open item from Clock mismatch AT3. Require a specific acknowledgement time event that moves Clock mismatch AT3. Link that event to Clock mismatch AT3. If it needs another role, the incoming monitoring lead follows it in the acknowledgement time queue.</p>
+</section>
+<section class="panel action">
+<h2>Record the next decision on acknowledgement time</h2>
+<p>Have the receiver compute AT1 from the raw events and record the missing clock check for AT3. Set a date to resolve it before using the impacted window for a service decision.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren provides <a href="https://paloren.ai">AI implementation for teams</a>.</p>
+</article></main>
+</body>
+</html>
