@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Outlier Response Time Validation: Keep the Slowest</title>
+<meta name="description" content="Use a fictional case and a latency validation sheet to review outlier response time. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-outlier-response-time-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Outlier Response Time Validation: Keep the Slowest</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Test a response-time measure against a few very slow requests that the average can hide.</p>
+<p>For background on outlier response time, Paloren outlines <a href="https://paloren.ai">AI implementation work</a>.</p>
+</header>
+<h2>Prepare the latency validation sheet</h2>
+<p>Have the service analyst set a pass rule for a test batch with timed requests. Enter a batch with six responses under two seconds in the latency validation sheet first. Add a replay where one request stalls for eighteen seconds on replay. Keep the inputs for a test batch with timed requests fixed. Have the service analyst record the changed condition.</p>
+<p>Define the measurement endpoints before replay. A time to first text and a time to completed response measure different experiences.</p>
+<p>Define the threshold before exposing the results. Put the individual elapsed times in the worked sheet with a completion flag and a stable request ID. The maximum reveals where to inspect the trace, while a count above threshold tells how many completed requests were slow. A timed-out request should have its own outcome instead of a made-up duration.</p>
+<h2>Compare the two cases</h2>
+<p>For a test batch with timed requests, compare both fictional outcomes in the latency validation sheet. Check what changed for a replay where one request stalls for eighteen seconds.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A batch with six responses under two seconds</td><td>The report separates completed requests, missing responses and slow results using the same clock for all six.</td><td>The six observations are 1.1, 1.3, 1.4, 1.5, 1.6 and 1.8 seconds. Each has a completion time.</td></tr>
+<tr><td>A replay where one request stalls for eighteen seconds</td><td>The report retains the slow request and surfaces its trace alongside the ordinary distribution.</td><td>The summary drops the slow trace as an outlier. Five quick responses are shown as if they were the whole replay.</td></tr>
+</tbody>
+</table>
+<p>The fixture has one slow response out of six and a maximum of eighteen seconds. Omitting it changes what the results say about the service.</p>
+<section class="panel takeaways">
+<h2>What the service analyst should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a batch with six responses under two seconds reached the service analyst. In the latency validation sheet, attach the initial record for a test batch with timed requests.</li>
+<li><strong>Identify the trigger.</strong> For a replay where one request stalls for eighteen seconds, mark what changed in the latency validation sheet. Have the service analyst verify the trigger against a test batch with timed requests.</li>
+<li><strong>Set the follow-up.</strong> Ask the service analyst who will supply the complete timed trace for the stalled request. Set the next review in the latency validation sheet and record the disposition of a replay where one request stalls for eighteen seconds beside the evidence.</li>
+</ul>
+<p>Reopen a replay where one request stalls for eighteen seconds from the latency validation sheet. Before a test batch with timed requests changes, have the service analyst retrieve the result for a batch with six responses under two seconds. For the open case, use the complete timed trace for the stalled request to decide whether a replay where one request stalls for eighteen seconds needs another replay. Keep the earlier latency validation sheet entry beside its replay. Give the service analyst both decisions for a test batch with timed requests.</p>
+<p>The service analyst needs the complete timed trace for the stalled request. Report the count above the service target along with the median and maximum. Keep any exclusion visible with its reason.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Run a seventh sample that never completes. Decide beforehand how it should appear beside timed responses, and verify that it remains countable without inventing a completion time.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Outlier Response Time Handoff: Transfer</title>
+<meta name="description" content="Use the response time exception ledger for outlier response time handoff. Compare three fictional records and check the evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-outlier-response-time-handoff/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Outlier Response Time Handoff: Transfer</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An AI outlier response time handoff asks a new analyst to explain an unusually slow answer and take ownership of any unresolved timing gap. Compare fictional request traces with the summary dashboard to check where waiting and processing are counted.</p>
+<p>Paloren explains <a href="https://paloren.ai">its integration and rollout work</a> on its website for teams exploring outlier response time.</p>
+</header>
+<h2>Set the rule for outlier response time</h2>
+<p>Transfer the window, eligible requests, timeout treatment and units. Include a small set of request IDs for reproducing any chart spike. The receiving analyst should distinguish wait from processing when events permit, then name the boundary that explains each figure.</p>
+<p>To start the transfer, have the incoming monitoring analyst load the case labelled Complete trace OT1. Ask where the open cases for outlier response time live. Can they find Known timeout OT2 in the outlier response time view? Note any navigation gap for Complete trace OT1. Confirm that the incoming monitoring analyst used their own role for outlier response time.</p>
+<h2>Response time exception ledger</h2>
+<p>The response time exception ledger uses fictional records. Stage Complete trace OT1, Known timeout OT2 and Missing start OT3 in separate trials. The incoming monitoring analyst should record observations from outlier response time. To replay Known timeout OT2, retain its starting revision.</p>
+<table>
+<thead>
+<tr><th>Handoff case</th><th>Record the receiver sees</th><th>Decision or evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>Complete trace OT1</td><td>A request enters at 10:02:00, starts processing at 10:02:08 and exits at 10:02:11. The dashboard reports eleven seconds end to end.</td><td>The receiver accounts for eight seconds of waiting and three seconds of processing. Their notes include the clock used for each event.</td></tr>
+<tr><td>Known timeout OT2</td><td>A request receives a timeout response after the client&#x27;s defined limit. Its backend completion is logged later, even though the user already got the timeout result.</td><td>The analyst keeps user wait and backend duration separate. The dashboard marks the timeout consistently with the metric&#x27;s window and reporting case.</td></tr>
+<tr><td>Missing start OT3</td><td>An extreme dashboard result has arrival and completion events, but the ingestion feed has no reliable processing start for the individual trace.</td><td>The receiver saves the trace, reports the total as observed and marks its component breakdown unresolved. They ask the queue owner for the missing start event.</td></tr>
+</tbody>
+</table>
+<p>During Known timeout OT2, have the incoming monitoring analyst demonstrate the part of outlier response time they have to decide for Known timeout OT2. Use Known timeout OT2&#x27;s ordinary evidence. State your prediction for Known timeout OT2, then look for the actual outlier response time event linked to Known timeout OT2. Finish with a readback for Complete trace OT1.</p>
+<section class="panel takeaways">
+<h2>Prove control of outlier response time</h2>
+<p>Create a slow request that goes straight into processing and a quick request that spent most time queued. Check whether the graph treats them identically at the same end-to-end duration. Ask which extra dimension would support the next operating decision.</p>
+<p>Give the incoming monitoring analyst the open item from Missing start OT3. Require a specific outlier response time event that moves Missing start OT3. Link that event to Missing start OT3. If it needs another role, the incoming monitoring analyst follows it in the outlier response time queue.</p>
+</section>
+<section class="panel action">
+<h2>Record the next decision on outlier response time</h2>
+<p>Leave the incomplete result with the receiving analyst and set a follow-up for the source trace. Have them recompute OT1 and show where they will record OT3&#x27;s source evidence once the queue owner responds.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren provides <a href="https://paloren.ai">AI implementation for teams</a>.</p>
+</article></main>
+</body>
+</html>

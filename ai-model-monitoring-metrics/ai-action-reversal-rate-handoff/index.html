@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Action Reversal Rate Handoff: Transfer</title>
+<meta name="description" content="Use the reversal metric transfer worksheet for action reversal rate handoff. Compare three fictional records and check the evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-action-reversal-rate-handoff/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Action Reversal Rate Handoff: Transfer</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An AI action reversal rate handoff lets a new analyst explain when a later event represents a genuine undo. Use a fictional action ledger to agree on the time window, link each reversal to its initial action and account for duplicate undo records.</p>
+<p>Paloren describes <a href="https://paloren.ai">its integration and rollout work</a> online for teams investigating action reversal rate.</p>
+</header>
+<h2>Set the rule for action reversal rate</h2>
+<p>Agree whether the metric counts originals reversed or reversal events, and use the same cohort for numerator and denominator. In this example the unit is an initial successful action. The receiver writes down what counts as success, which actions may be reversed and how mature a cohort must be.</p>
+<p>To start the transfer, have the incoming monitoring analyst load the case labelled Complete cohort AR1. Ask where the open cases for action reversal rate live. Can they find Retry event AR2 in the action reversal rate view? Note any navigation gap for Complete cohort AR1. Confirm that the incoming monitoring analyst used their own role for action reversal rate.</p>
+<h2>Reversal metric transfer worksheet</h2>
+<p>The reversal metric transfer worksheet uses fictional records. Stage Complete cohort AR1, Retry event AR2 and Late event AR3 in separate trials. The incoming monitoring analyst should record observations from action reversal rate. To replay Retry event AR2, retain its starting revision.</p>
+<table>
+<thead>
+<tr><th>Handoff case</th><th>Record the receiver sees</th><th>Decision or evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>Complete cohort AR1</td><td>Ten staged agent actions succeeded on Monday. Two distinct action IDs were later reversed within the agreed seven-day observation window.</td><td>The receiver reproduces two reversed actions out of ten eligible actions. The ledger export includes both original IDs and their matching reversal events.</td></tr>
+<tr><td>Retry event AR2</td><td>One reversal produces two confirmation events after a retry. Both point to the same original action ID and reversal instruction.</td><td>The analyst counts the original action once in the numerator, preserves both confirmations in the trace and explains how they were grouped.</td></tr>
+<tr><td>Late event AR3</td><td>A reversal appears in the feed after Wednesday&#x27;s report. Its linked action is old enough for the seven-day window, but the event&#x27;s occurrence time is unclear.</td><td>The receiving analyst leaves the affected result provisional, requests the source timestamp and sets a date to resolve whether it belongs in the cohort.</td></tr>
+</tbody>
+</table>
+<p>During Retry event AR2, have the incoming monitoring analyst demonstrate the part of action reversal rate they have to decide for Retry event AR2. Use Retry event AR2&#x27;s ordinary evidence. State your prediction for Retry event AR2, then look for the actual action reversal rate event linked to Retry event AR2. Finish with a readback for Complete cohort AR1.</p>
+<section class="panel takeaways">
+<h2>Prove control of action reversal rate</h2>
+<p>Recompute AR1 with a shorter observation window using the same ten eligible IDs. State which reversal dates remain inside it and ensure the new label shows the different window. Keep comparisons across dashboard intervals consistent.</p>
+<p>Give the incoming monitoring analyst the open item from Late event AR3. Require a specific action reversal rate event that moves Late event AR3. Link that event to Late event AR3. If it needs another role, the incoming monitoring analyst follows it in the action reversal rate queue.</p>
+</section>
+<section class="panel action">
+<h2>Record the next decision on action reversal rate</h2>
+<p>Give the receiver a copy of the source extract and the rule used to relate records. Ask them to reconcile the repeat in AR2 and write the open timestamp investigation for AR3 in their new queue.</p>
+</section>
+</article></main>
+</body>
+</html>

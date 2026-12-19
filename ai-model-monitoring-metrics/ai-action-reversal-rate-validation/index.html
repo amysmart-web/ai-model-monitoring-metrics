@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Action Reversal Rate Validation: Count Actual Reversals</title>
+<meta name="description" content="Use a fictional case and a reversal rate worksheet to review action reversal rate. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-action-reversal-rate-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Action Reversal Rate Validation: Count Actual Reversals</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Validate a reversal metric without treating repeat retries or actions that were never applied as additional reversals.</p>
+<p>For background on action reversal rate, Paloren outlines <a href="https://paloren.ai">its AI automation work</a>.</p>
+</header>
+<h2>Prepare the reversal rate worksheet</h2>
+<p>Have the workflow metrics owner set a pass rule for a batch of actions with applied receipts. Enter a batch with six applied actions and one reversal in the reversal rate worksheet first. Add a duplicate message about the same reversal and two rejected initial actions on replay. Keep the inputs for a batch of actions with applied receipts fixed. Have the workflow metrics owner record the changed condition.</p>
+<p>Define the measurement window and how to attribute a reversal that arrives after it closes. Keep reversal attempts separate from confirmed reversals.</p>
+<p>Mark the original applied action ID on every reversal record. If one undo operation emits a request, a receipt and a notification, recognise those as related events before calculating the rate. To make the denominator inspectable, publish the list of eligible applied actions for the sample alongside the total. Show rejected requests separately when they matter to workload review.</p>
+<h2>Compare the two cases</h2>
+<p>For a batch of actions with applied receipts, compare both fictional outcomes in the reversal rate worksheet. Check what changed for a duplicate message about the same reversal and two rejected initial actions.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A batch with six applied actions and one reversal</td><td>The reversal rate is one of six. The reversal points to the identifier of the action it undoes.</td><td>Six write receipts and one linked reversal appear in the ledger. The rate is one sixth.</td></tr>
+<tr><td>A duplicate message about the same reversal and two rejected initial actions</td><td>The report still counts one reversed action among six applied actions and records the rejected attempts separately.</td><td>The dashboard counts both reversal messages and includes rejected actions. Its numerator is two and denominator is eight.</td></tr>
+</tbody>
+</table>
+<p>The metric overstates reversals in the second run. Event volume cannot substitute for the number of applied actions involved.</p>
+<section class="panel takeaways">
+<h2>What the workflow metrics owner should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a batch with six applied actions and one reversal reached the workflow metrics owner. In the reversal rate worksheet, attach the initial record for a batch of actions with applied receipts.</li>
+<li><strong>Identify the trigger.</strong> For a duplicate message about the same reversal and two rejected initial actions, mark what changed in the reversal rate worksheet. Have the workflow metrics owner verify the trigger against a batch of actions with applied receipts.</li>
+<li><strong>Set the follow-up.</strong> Ask the workflow metrics owner who will supply a grouping rule based on original applied action ID. Set the next review in the reversal rate worksheet and record the disposition of a duplicate message about the same reversal and two rejected initial actions beside the evidence.</li>
+</ul>
+<p>Reopen a duplicate message about the same reversal and two rejected initial actions from the reversal rate worksheet. Before a batch of actions with applied receipts changes, have the workflow metrics owner retrieve the result for a batch with six applied actions and one reversal. For the open case, use a grouping rule based on original applied action ID to decide whether a duplicate message about the same reversal and two rejected initial actions needs another replay. Keep the earlier reversal rate worksheet entry beside its replay. Give the workflow metrics owner both decisions for a batch of actions with applied receipts.</p>
+<p>The workflow metrics owner needs a grouping rule based on original applied action ID. Preserve raw event counts for debugging and compute the rate from distinct applied action identifiers with at least one valid reversal.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Replay one reversal twice and replay another after the reporting cutoff. Check the original action and its confirmed reversal together before deciding how each window should appear.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI workflow automation</a>.</p>
+</article></main>
+</body>
+</html>
