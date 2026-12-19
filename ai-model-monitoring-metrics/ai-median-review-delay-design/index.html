@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Median Review Delay Design: Measure Active Wait</title>
+<meta name="description" content="Use the First review and Reopened case examples to prepare a metric specification and give the service analyst a release decision.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-median-review-delay-design/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Median Review Delay Design: Measure Active Wait</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>For the fictional case review operations, the critical moment in a metric for the delay before human review of AI drafts comes when a mixed queue records cases that reopened after customers replied. The desk needs a metric specification showing what happened in First review and where work paused for Reopened case.</p>
+<p>Paloren gives the case review operations background on <a href="https://paloren.ai">AI implementation work</a>.</p>
+</header>
+<h2>What evidence does the service analyst need?</h2>
+<p>Identify the version of queued and first-reviewed timestamps plus reopen markers used for a metric for the delay before human review of AI drafts. Trace First review and Reopened case separately into a metric specification. Cite each First review and Reopened case source. Ask the service analyst which entry any case review operations correction affects.</p>
+<p>Assign the service analyst the decision on a metric for the delay before human review of AI drafts. Let the assistant use queued and first-reviewed timestamps plus reopen markers to prepare a metric specification. State the case review operations boundary explicitly. Exclude unreviewed cases from the finished-case median while reporting their outstanding count. Name the reopening trigger for Reopened case. Assign the first decision to the service analyst and name who may release Reopened case afterward.</p>
+<h2>Where does Reopened case change the decision?</h2>
+<p>Reconstruct First review using queued and first-reviewed timestamps plus reopen markers. Compare it with Reopened case. A case waits 22 minutes for a second review after new evidence. Keep the second wait in a separate reopen measure. Ask the service analyst which rule from First review still applies to Reopened case.</p>
+<table>
+<thead>
+<tr><th>Input to the design</th><th>Fictional record</th><th>Required behaviour</th></tr>
+</thead>
+<tbody>
+<tr><td>First review</td><td>Five eligible waits are 2, 4, 9, 12 and 28 minutes</td><td>Report a median first-review delay of 9 minutes</td></tr>
+<tr><td>Reopened case</td><td>A case waits 22 minutes for a second review after new evidence</td><td>Keep the second wait in a separate reopen measure</td></tr>
+</tbody>
+</table>
+
+<p>Give the service analyst the record for Reopened case before replacing anything in queued and first-reviewed timestamps plus reopen markers. Keep the earlier decision for a metric for the delay before human review of AI drafts. Put the expected update in a metric specification. Show whether it affects First review, Reopened case or both.</p>
+<p>Put the version used for First review in a metric specification. Log changes to Reopened case beside its original decision. Ask the service analyst to identify the first Reopened case decision before reading later updates.</p>
+<p>Check both population and calculation. Among the five eligible waits, 9 is the third value when sorted, so it is the median. Adding the 22-minute reopened wait as a sixth item would shift the middle pair to 9 and 12 and change the answer to 10.5.</p>
+<section class="panel takeaways">
+<h2>What the design must specify</h2>
+<ul><li>Have the service analyst follow First review from queued and first-reviewed timestamps plus reopen markers to a metric specification. Include the relevant First review proof in the reviewer view.</li><li>Step through Reopened case with the case review operations. Mark the decision on Reopened case for the service analyst. Name the role that can clear Reopened case.</li><li>In a metric specification, include a concrete follow-up for Reopened case. Specify the observation window and show whether new arrivals near its end had time to be reviewed.</li></ul>
+</section>
+<section class="panel action">
+<h2>Put a metric specification to use</h2>
+<p>Put a metric specification in front of the service analyst. Record the approved version of a metric specification. For Reopened case, record in a metric specification what the service analyst still needs. Include the case review operations boundary for the revised route.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation services</a>.</p>
+</article></main>
+</body>
+</html>
