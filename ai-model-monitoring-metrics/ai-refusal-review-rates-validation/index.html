@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Refusal Review Rates Validation: Count Refusals</title>
+<meta name="description" content="Use a fictional case and a refusal metrics record to review refusal review rates. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-refusal-review-rates-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Refusal Review Rates Validation: Count Refusals</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Validate the rate at which refusals are sent for review without blending refusals with every message the assistant handled.</p>
+<p>For background on refusal review rates, Paloren outlines <a href="https://paloren.ai">AI implementation work</a>.</p>
+</header>
+<h2>Prepare the refusal metrics record</h2>
+<p>Have the quality measurement lead set a pass rule for a sample of assistant refusals and successful answers. Enter a sample of fifty answers that contains ten refusals in the refusal metrics record first. Add a run with duplicate queue notifications on one refusal on replay. Keep the inputs for a sample of assistant refusals and successful answers fixed. Have the quality measurement lead record the changed condition.</p>
+<p>Decide whether a queued refusal counts as reviewed only after a reviewer leaves a disposition. Keep statuses separate so the test can expose a backlog.</p>
+<p>Keep one event stream for notifications and another for reviewer dispositions. Check how a decision gets linked to the refusal it evaluates. Include one staged duplicate dispatch in the test set. When a reviewer sees the same case twice, only one refusal should contribute to a distinct-case measure.</p>
+<h2>Compare the two cases</h2>
+<p>For a sample of assistant refusals and successful answers, compare both fictional outcomes in the refusal metrics record. Check what changed for a run with duplicate queue notifications on one refusal.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A sample of fifty answers that contains ten refusals</td><td>The review rate uses ten refusals as its denominator and counts the four that were sent to a reviewer.</td><td>The queue records four reviewed refusals from ten, a review rate of forty percent.</td></tr>
+<tr><td>A run with duplicate queue notifications on one refusal</td><td>The metric groups by refusal identifier and counts the duplicate notification once.</td><td>The analytics export counts five queue events and reports fifty percent even though the same four refusals were reviewed.</td></tr>
+</tbody>
+</table>
+<p>The exception overstates coverage because dispatch and actual review events are being counted as if they were distinct refusals.</p>
+<section class="panel takeaways">
+<h2>What the quality measurement lead should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a sample of fifty answers that contains ten refusals reached the quality measurement lead. In the refusal metrics record, attach the initial record for a sample of assistant refusals and successful answers.</li>
+<li><strong>Identify the trigger.</strong> For a run with duplicate queue notifications on one refusal, mark what changed in the refusal metrics record. Have the quality measurement lead verify the trigger against a sample of assistant refusals and successful answers.</li>
+<li><strong>Set the follow-up.</strong> Ask the quality measurement lead who will supply a join from reviewed item to its original refusal ID. Set the next review in the refusal metrics record and record the disposition of a run with duplicate queue notifications on one refusal beside the evidence.</li>
+</ul>
+<p>Reopen a run with duplicate queue notifications on one refusal from the refusal metrics record. Before a sample of assistant refusals and successful answers changes, have the quality measurement lead retrieve the result for a sample of fifty answers that contains ten refusals. For the open case, use a join from reviewed item to its original refusal ID to decide whether a run with duplicate queue notifications on one refusal needs another replay. Keep the earlier refusal metrics record entry beside its replay. Give the quality measurement lead both decisions for a sample of assistant refusals and successful answers.</p>
+<p>The quality measurement lead needs a join from reviewed item to its original refusal ID. Retain notification volume as a queue metric and record refusal review coverage separately.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Stage a refusal that is routed but deliberately left unreviewed. Check that the coverage rate reflects the intended definition and the queued case still appears in the operational report.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>

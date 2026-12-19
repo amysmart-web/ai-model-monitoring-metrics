@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Adverse Sample Mix Validation: Show the Mix</title>
+<meta name="description" content="Use a fictional case and a sample mix record to review adverse sample mix. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-adverse-sample-mix-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Adverse Sample Mix Validation: Show the Mix</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Validate the composition of a difficult evaluation sample before comparing its score with an ordinary operating sample.</p>
+<p>For background on adverse sample mix, Paloren outlines <a href="https://paloren.ai">AI implementation work</a>.</p>
+</header>
+<h2>Prepare the sample mix record</h2>
+<p>Have the evaluation analyst set a pass rule for a test set with routine and adverse requests. Enter a balanced comparison with the same class mix on both runs in the sample mix record first. Add an adverse sample with a much larger share of difficult cases on replay. Keep the inputs for a test set with routine and adverse requests fixed. Have the evaluation analyst record the changed condition.</p>
+<p>Freeze the difficulty labels independently of model output. A sample labelled after results are seen can obscure which cases changed classification.</p>
+<p>Write the case counts beside the results instead of relegating them to a footnote. Pair each routine and difficult slice across versions before discussing the total. If the team deliberately made the later sample harder, record the decision so the report reader understands why that number addresses a stress question.</p>
+<h2>Compare the two cases</h2>
+<p>For a test set with routine and adverse requests, compare both fictional outcomes in the sample mix record. Check what changed for an adverse sample with a much larger share of difficult cases.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A balanced comparison with the same class mix on both runs</td><td>The analyst records counts for each class and compares the same case set between versions.</td><td>Both runs contain thirty routine and ten difficult items. The report retains separate results for both groups.</td></tr>
+<tr><td>An adverse sample with a much larger share of difficult cases</td><td>The report discloses the changed mix and uses group results to explain the overall difference.</td><td>The comparison calls the lower total a quality regression. The second sample contains twenty difficult items and twenty routine ones.</td></tr>
+</tbody>
+</table>
+<p>The total is a valid result for that sample. Comparing it with a total from a different mix needs the mix disclosed.</p>
+<section class="panel takeaways">
+<h2>What the evaluation analyst should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a balanced comparison with the same class mix on both runs reached the evaluation analyst. In the sample mix record, attach the initial record for a test set with routine and adverse requests.</li>
+<li><strong>Identify the trigger.</strong> For an adverse sample with a much larger share of difficult cases, mark what changed in the sample mix record. Have the evaluation analyst verify the trigger against a test set with routine and adverse requests.</li>
+<li><strong>Set the follow-up.</strong> Ask the evaluation analyst who will supply counts and score breakdown by difficulty band. Set the next review in the sample mix record and record the disposition of an adverse sample with a much larger share of difficult cases beside the evidence.</li>
+</ul>
+<p>Reopen an adverse sample with a much larger share of difficult cases from the sample mix record. Before a test set with routine and adverse requests changes, have the evaluation analyst retrieve the result for a balanced comparison with the same class mix on both runs. For the open case, use counts and score breakdown by difficulty band to decide whether an adverse sample with a much larger share of difficult cases needs another replay. Keep the earlier sample mix record entry beside its replay. Give the evaluation analyst both decisions for a test set with routine and adverse requests.</p>
+<p>The evaluation analyst needs counts and score breakdown by difficulty band. Compare like groups on their own before reporting whether the change affected the overall score.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Create one fixed comparison set and one stress set. Ask the report reader which question each result answers and verify the two are labelled clearly.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>

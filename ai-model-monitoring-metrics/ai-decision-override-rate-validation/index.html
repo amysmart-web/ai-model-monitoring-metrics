@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Decision Override Rate Validation: Count Changed Outcomes</title>
+<meta name="description" content="Use a fictional case and a override rate worksheet to review decision override rate. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-decision-override-rate-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Decision Override Rate Validation: Count Changed Outcomes</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Validate a decision override rate by counting human changes to AI recommendations without counting repeated saves or clarifications.</p>
+<p>For background on decision override rate, Paloren outlines <a href="https://paloren.ai">AI implementation work</a>.</p>
+</header>
+<h2>Prepare the override rate worksheet</h2>
+<p>Have the decision metrics lead set a pass rule for a sample of recommendations with human dispositions. Enter a review set with twenty eligible decisions and three changed outcomes in the override rate worksheet first. Add a replay where one changed decision is saved three times on replay. Keep the inputs for a sample of recommendations with human dispositions fixed. Have the decision metrics lead record the changed condition.</p>
+<p>Agree which recommendations are eligible for a real choice. A cancelled task may never reach review and should be handled separately from a decision that was accepted.</p>
+<p>Retain initial recommendation, final disposition and any intermediate saves. Check whether a save merely changed the explanation. If a later report counts distinct changed outcomes, the reader still benefits from seeing edit activity as a separate sign of review effort.</p>
+<h2>Compare the two cases</h2>
+<p>For a sample of recommendations with human dispositions, compare both fictional outcomes in the override rate worksheet. Check what changed for a replay where one changed decision is saved three times.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A review set with twenty eligible decisions and three changed outcomes</td><td>The override rate is three out of twenty. Each override is tied to a recommendation identifier and final choice.</td><td>The decision log shows three distinct changes and seventeen selections that kept the proposed outcome.</td></tr>
+<tr><td>A replay where one changed decision is saved three times</td><td>The metric retains one override for that recommendation and preserves the save events in the audit history.</td><td>The dashboard counts five overrides after two repeated saves, even though only three final outcomes changed.</td></tr>
+</tbody>
+</table>
+<p>The new report confuses edit activity with changed decisions. Keeping both counts shows how much review work occurred and how many outcomes moved.</p>
+<section class="panel takeaways">
+<h2>What the decision metrics lead should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a review set with twenty eligible decisions and three changed outcomes reached the decision metrics lead. In the override rate worksheet, attach the initial record for a sample of recommendations with human dispositions.</li>
+<li><strong>Identify the trigger.</strong> For a replay where one changed decision is saved three times, mark what changed in the override rate worksheet. Have the decision metrics lead verify the trigger against a sample of recommendations with human dispositions.</li>
+<li><strong>Set the follow-up.</strong> Ask the decision metrics lead who will supply a join from each final disposition to a recommendation ID. Set the next review in the override rate worksheet and record the disposition of a replay where one changed decision is saved three times beside the evidence.</li>
+</ul>
+<p>Reopen a replay where one changed decision is saved three times from the override rate worksheet. Before a sample of recommendations with human dispositions changes, have the decision metrics lead retrieve the result for a review set with twenty eligible decisions and three changed outcomes. For the open case, use a join from each final disposition to a recommendation ID to decide whether a replay where one changed decision is saved three times needs another replay. Keep the earlier override rate worksheet entry beside its replay. Give the decision metrics lead both decisions for a sample of recommendations with human dispositions.</p>
+<p>The decision metrics lead needs a join from each final disposition to a recommendation ID. Recompute the rate from distinct decisions. Track edits to reason fields separately from changes in outcome.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Run one case where the reviewer changes a decision and then restores the original recommendation. Determine beforehand whether the metric describes final outcomes or all interventions.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>

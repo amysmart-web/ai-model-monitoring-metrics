@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Fallback Success Validation: Reconcile the Queue</title>
+<meta name="description" content="Use a fictional case and a fallback replay ledger to review fallback success. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-fallback-success-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Fallback Success Validation: Reconcile the Queue</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Validate a fallback by checking the work it completes after the AI path is interrupted, including any items the service already touched.</p>
+<p>For background on fallback success, Paloren outlines <a href="https://paloren.ai">AI implementation work</a>.</p>
+</header>
+<h2>Prepare the fallback replay ledger</h2>
+<p>Have the service resilience lead set a pass rule for a routing assistant with a manual fallback lane. Enter a staged outage detected before a case is assigned in the fallback replay ledger first. Add an outage after the assistant wrote a tentative assignment on replay. Keep the inputs for a routing assistant with a manual fallback lane fixed. Have the service resilience lead record the changed condition.</p>
+<p>State what success means for untouched and partly processed work. Include case reconciliation and recovery when the primary service returns.</p>
+<p>Keep the normal and fallback assignment receipts together for one interrupted request. Count the case once at the end and show which queue can still change its status. A retry or a recovery import should preserve the original request identity even if the workflow makes a new attempt.</p>
+<h2>Compare the two cases</h2>
+<p>For a routing assistant with a manual fallback lane, compare both fictional outcomes in the fallback replay ledger. Check what changed for an outage after the assistant wrote a tentative assignment.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A staged outage detected before a case is assigned</td><td>The case appears in the manual queue with a stable identifier and an operator accepts responsibility.</td><td>The alert fires and case F41 is taken from the fallback queue by the duty operator.</td></tr>
+<tr><td>An outage after the assistant wrote a tentative assignment</td><td>The fallback preserves the prior activity and reconciles it before giving the case a single active owner.</td><td>The manual queue receives a fresh copy. The tentative assignment remains visible as a second open copy in the original queue.</td></tr>
+</tbody>
+</table>
+<p>A delivered copy proves transport. One accountable active case proves the necessary operational result in this example.</p>
+<section class="panel takeaways">
+<h2>What the service resilience lead should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a staged outage detected before a case is assigned reached the service resilience lead. In the fallback replay ledger, attach the initial record for a routing assistant with a manual fallback lane.</li>
+<li><strong>Identify the trigger.</strong> For an outage after the assistant wrote a tentative assignment, mark what changed in the fallback replay ledger. Have the service resilience lead verify the trigger against a routing assistant with a manual fallback lane.</li>
+<li><strong>Set the follow-up.</strong> Ask the service resilience lead who will supply the original action receipt and current owner for F42. Set the next review in the fallback replay ledger and record the disposition of an outage after the assistant wrote a tentative assignment beside the evidence.</li>
+</ul>
+<p>Reopen an outage after the assistant wrote a tentative assignment from the fallback replay ledger. Before a routing assistant with a manual fallback lane changes, have the service resilience lead retrieve the result for a staged outage detected before a case is assigned. For the open case, use the original action receipt and current owner for F42 to decide whether an outage after the assistant wrote a tentative assignment needs another replay. Keep the earlier fallback replay ledger entry beside its replay. Give the service resilience lead both decisions for a routing assistant with a manual fallback lane.</p>
+<p>The service resilience lead needs the original action receipt and current owner for F42. Hold duplicate work and match the original case identifier across both lanes before confirming fallback success.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Run one interrupted case through fallback and back to the original service. Have the operator verify which copy stays authoritative and when manual monitoring ends.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>

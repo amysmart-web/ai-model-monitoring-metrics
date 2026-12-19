@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Decision Override Rate Handoff: Transfer</title>
+<meta name="description" content="Use the decision override transfer ledger for decision override rate handoff. Compare three fictional records and check the evidence.">
+<link rel="canonical" href="https://ai-model-monitoring-metrics.onrender.com/ai-decision-override-rate-handoff/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Decision Override Rate Handoff: Transfer</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An AI decision override rate handoff lets a reviewer reproduce how often a human changes an AI suggestion in a staged batch. Keep overrides distinct from reviews, spelling edits and withheld items, with one disputed example assigned for resolution.</p>
+<p>Paloren explains <a href="https://paloren.ai">its integration and rollout work</a> on its website for teams exploring decision override rate.</p>
+</header>
+<h2>Set the rule for decision override rate</h2>
+<p>Carry the counting unit, original recommendation, final action and eligible reviewed population. Use unique decision identifiers and record whether repeated review changes count once or separately. State how incomplete decisions are treated when computing the rate.</p>
+<p>To start the transfer, have the incoming quality reviewer load the case labelled Clear change DO1. Ask where the open cases for decision override rate live. Can they find Wording only DO2 in the decision override rate view? Note any navigation gap for Clear change DO1. Confirm that the incoming quality reviewer used their own role for decision override rate.</p>
+<h2>Decision override transfer ledger</h2>
+<p>The decision override transfer ledger uses fictional records. Stage Clear change DO1, Wording only DO2 and Pending disposition DO3 in separate trials. The incoming quality reviewer should record observations from decision override rate. To replay Wording only DO2, retain its starting revision.</p>
+<table>
+<thead>
+<tr><th>Handoff case</th><th>Record the receiver sees</th><th>Decision or evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>Clear change DO1</td><td>The system suggests an ordinary queue for a staged request. The reviewer changes it to specialist handling because a verified service flag governs the case.</td><td>The receiver counts one override and records the original recommendation, final disposition and evidence supporting the change.</td></tr>
+<tr><td>Wording only DO2</td><td>A reviewer rewrites the rationale for leaving a second request in ordinary review. The category and routing action remain the same before and after the edit.</td><td>The receiver records a reviewed item with no decision change. The edited wording stays in the activity trace but outside the override numerator.</td></tr>
+<tr><td>Pending disposition DO3</td><td>A reviewer holds an item initially marked ready. The action stops the workflow temporarily and the rubric is unclear about whether a hold counts as an override.</td><td>The analyst keeps the label pending, requests the metric owner&#x27;s definition and records both the suggested and current states so the disputed case can be counted consistently.</td></tr>
+</tbody>
+</table>
+<p>During Wording only DO2, have the incoming quality reviewer demonstrate the part of decision override rate they have to decide for Wording only DO2. Use Wording only DO2&#x27;s ordinary evidence. State your prediction for Wording only DO2, then look for the actual decision override rate event linked to Wording only DO2. Finish with a readback for Clear change DO1.</p>
+<section class="panel takeaways">
+<h2>Prove control of decision override rate</h2>
+<p>Give the receiver ten completed reviewed cases with three decision changes and two open holds. Ask them to compute the completed-case rate of three out of ten and describe why the two holds require a stated treatment before combining cohorts.</p>
+<p>Give the incoming quality reviewer the open item from Pending disposition DO3. Require a specific decision override rate event that moves Pending disposition DO3. Link that event to Pending disposition DO3. If it needs another role, the incoming quality reviewer follows it in the decision override rate queue.</p>
+</section>
+<section class="panel action">
+<h2>Record the next decision on decision override rate</h2>
+<p>Ask the evaluator to trace DO1 from original suggestion to final action and to open a definition follow-up for DO3. Confirm they can reproduce the metric from the transferred event records.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren provides <a href="https://paloren.ai">AI project delivery</a>.</p>
+</article></main>
+</body>
+</html>
